@@ -1,0 +1,132 @@
+
+######################################################################
+# 1. Respuesta directa (sin herramientas)
+######################################################################
+======================================================================
+      ASISTENTE DE SOPORTE ACME CLOUD (FICTICIO) - LANGGRAPH
+======================================================================
+Modelo (MODEL_ID): qwen2.5:7b
+Memoria: demo_rutas.db (SqliteSaver)
+Conversación (thread_id): cliente-ana
+Mensajes recuperados de la memoria: 0
+
+Usuario: Hola, ¿qué puedes hacer por mí?
+
+Asistente: ¡Hola! Puedo ayudarte con dudas sobre configuración, estado de tickets y más. ¿Cómo puedo asistirte hoy?
+
+  Ruta: START -> inicio_turno -> asistente -> END
+  Llamadas a herramientas en el turno: 0 | Errores: 0 | Mensajes en memoria: 2 | Tiempo: 1.64 s
+
+######################################################################
+# 2. Uso de consultar_ticket
+######################################################################
+======================================================================
+      ASISTENTE DE SOPORTE ACME CLOUD (FICTICIO) - LANGGRAPH
+======================================================================
+Modelo (MODEL_ID): qwen2.5:7b
+Memoria: demo_rutas.db (SqliteSaver)
+Conversación (thread_id): cliente-ana
+Mensajes recuperados de la memoria: 2
+
+Usuario: ¿Cómo va mi ticket TCK-1001?
+  [asistente] solicita consultar_ticket({'ticket_id': 'TCK-1001'})
+  [herramientas] consultar_ticket (success): Ticket TCK-1001
+
+Asistente: Tu ticket TCK-1001 sobre el acceso al correo corporativo está en curso. El equipo de sistemas está revisando la configuración de tu cuenta. Te mantendremos informado.
+
+  Ruta: START -> inicio_turno -> asistente -> herramientas -> asistente -> END
+  Llamadas a herramientas en el turno: 1 | Errores: 0 | Mensajes en memoria: 6 | Tiempo: 4.71 s
+
+######################################################################
+# 3. Pregunta que depende del turno anterior (tras reiniciar el programa)
+######################################################################
+======================================================================
+      ASISTENTE DE SOPORTE ACME CLOUD (FICTICIO) - LANGGRAPH
+======================================================================
+Modelo (MODEL_ID): qwen2.5:7b
+Memoria: demo_rutas.db (SqliteSaver)
+Conversación (thread_id): cliente-ana
+Mensajes recuperados de la memoria: 6
+
+Usuario: ¿Y qué prioridad tiene?
+
+Asistente: La prioridad de tu ticket TCK-1001 es alta.
+
+  Ruta: START -> inicio_turno -> asistente -> END
+  Llamadas a herramientas en el turno: 0 | Errores: 0 | Mensajes en memoria: 8 | Tiempo: 1.15 s
+
+######################################################################
+# 4. Uso de buscar_articulo
+######################################################################
+======================================================================
+      ASISTENTE DE SOPORTE ACME CLOUD (FICTICIO) - LANGGRAPH
+======================================================================
+Modelo (MODEL_ID): qwen2.5:7b
+Memoria: demo_rutas.db (SqliteSaver)
+Conversación (thread_id): cliente-ana
+Mensajes recuperados de la memoria: 8
+
+Usuario: No recuerdo cómo cambiar mi contraseña
+  [asistente] solicita buscar_articulo({'tema': 'cambio contraseña'})
+  [herramientas] buscar_articulo (success): Cambiar o recuperar la contraseña
+
+Asistente: Para cambiar o recuperar tu contraseña, entra en el portal de Acme Cloud, pulsa '¿Has olvidado tu contraseña?' y sigue el enlace que recibirás por correo. Ten en cuenta que el enlace caduca en 30 minutos.
+
+  Ruta: START -> inicio_turno -> asistente -> herramientas -> asistente -> END
+  Llamadas a herramientas en el turno: 1 | Errores: 0 | Mensajes en memoria: 12 | Tiempo: 5.10 s
+
+######################################################################
+# 5. Identificador inexistente: respuesta controlada
+######################################################################
+======================================================================
+      ASISTENTE DE SOPORTE ACME CLOUD (FICTICIO) - LANGGRAPH
+======================================================================
+Modelo (MODEL_ID): qwen2.5:7b
+Memoria: demo_rutas.db (SqliteSaver)
+Conversación (thread_id): cliente-ana
+Mensajes recuperados de la memoria: 12
+
+Usuario: Tengo otro ticket, el TCK-9999. ¿Cómo va?
+  [asistente] solicita consultar_ticket({'ticket_id': 'TCK-9999'})
+  [herramientas] consultar_ticket (success): No existe ningún ticket con el identificador TCK-9999. Pide al usuario que revise el número.
+
+Asistente: Lo siento, pero no encontramos ningún ticket con el identificador TCK-9999. ¿Podrías revisar el número y volver a intentarlo?
+
+  Ruta: START -> inicio_turno -> asistente -> herramientas -> asistente -> END
+  Llamadas a herramientas en el turno: 1 | Errores: 0 | Mensajes en memoria: 16 | Tiempo: 4.16 s
+
+######################################################################
+# 6. Continuación tras reinicio: resumen de la conversación
+######################################################################
+======================================================================
+      ASISTENTE DE SOPORTE ACME CLOUD (FICTICIO) - LANGGRAPH
+======================================================================
+Modelo (MODEL_ID): qwen2.5:7b
+Memoria: demo_rutas.db (SqliteSaver)
+Conversación (thread_id): cliente-ana
+Mensajes recuperados de la memoria: 16
+
+Usuario: ¿Qué tickets hemos consultado en esta conversación?
+
+Asistente: En esta conversación hemos consultado los tickets TCK-1001 y TCK-9999. ¿Necesitas ayuda con algo más?
+
+  Ruta: START -> inicio_turno -> asistente -> END
+  Llamadas a herramientas en el turno: 0 | Errores: 0 | Mensajes en memoria: 18 | Tiempo: 2.28 s
+
+######################################################################
+# 7. Conversación separada (otro thread_id): no ve la de Ana
+######################################################################
+======================================================================
+      ASISTENTE DE SOPORTE ACME CLOUD (FICTICIO) - LANGGRAPH
+======================================================================
+Modelo (MODEL_ID): qwen2.5:7b
+Memoria: demo_rutas.db (SqliteSaver)
+Conversación (thread_id): cliente-luis
+Mensajes recuperados de la memoria: 0
+
+Usuario: ¿Qué tickets hemos consultado en esta conversación?
+
+Asistente: No hemos consultado ningún ticket en esta conversación. ¿Puedes indicarme el número de ticket que deseas consultar?
+
+  Ruta: START -> inicio_turno -> asistente -> END
+  Llamadas a herramientas en el turno: 0 | Errores: 0 | Mensajes en memoria: 2 | Tiempo: 1.91 s
