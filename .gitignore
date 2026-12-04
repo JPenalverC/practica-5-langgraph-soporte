@@ -1,0 +1,21 @@
+# Entorno virtual de Python
+.venv/
+venv/
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+
+# Variables de entorno y credenciales
+.env
+
+# Memoria de las conversaciones (SQLite)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Configuración local del editor y del sistema
+.vscode/
+.DS_Store
+Thumbs.db
