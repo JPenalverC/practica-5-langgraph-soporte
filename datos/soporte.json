@@ -1,0 +1,67 @@
+{
+  "_aviso": "Datos ficticios creados para la práctica. Acme Cloud no es una empresa real.",
+  "tickets": {
+    "TCK-1001": {
+      "asunto": "No puedo acceder al correo corporativo",
+      "estado": "en curso",
+      "prioridad": "alta",
+      "ultima_actualizacion": "2026-12-01",
+      "nota": "El equipo de sistemas está revisando la configuración de la cuenta."
+    },
+    "TCK-1002": {
+      "asunto": "Solicitud de una segunda pantalla",
+      "estado": "pendiente de aprobación",
+      "prioridad": "baja",
+      "ultima_actualizacion": "2026-11-28",
+      "nota": "Pendiente de la aprobación del responsable del departamento."
+    },
+    "TCK-1003": {
+      "asunto": "La VPN se desconecta cada pocos minutos",
+      "estado": "resuelto",
+      "prioridad": "media",
+      "ultima_actualizacion": "2026-11-30",
+      "nota": "Se actualizó el cliente de VPN a la última versión."
+    },
+    "TCK-1004": {
+      "asunto": "Error al descargar la factura de noviembre",
+      "estado": "abierto",
+      "prioridad": "media",
+      "ultima_actualizacion": "2026-12-02",
+      "nota": "Ticket registrado. Todavía no se ha asignado a ningún técnico."
+    },
+    "TCK-1005": {
+      "asunto": "La impresora de la segunda planta no imprime",
+      "estado": "cerrado",
+      "prioridad": "baja",
+      "ultima_actualizacion": "2026-11-20",
+      "nota": "Se sustituyó el tóner. El usuario confirmó que funciona."
+    }
+  },
+  "articulos": {
+    "contrasena": {
+      "titulo": "Cambiar o recuperar la contraseña",
+      "palabras_clave": ["contrasena", "password", "clave", "recuperar", "acceso"],
+      "ayuda": "Entra en el portal de Acme Cloud, pulsa '¿Has olvidado tu contraseña?' y sigue el enlace que recibirás por correo. El enlace caduca en 30 minutos."
+    },
+    "factura": {
+      "titulo": "Descargar facturas",
+      "palabras_clave": ["factura", "facturas", "pago", "recibo", "cobro"],
+      "ayuda": "Ve a Cuenta > Facturación > Historial y pulsa 'Descargar PDF' junto a la factura. Las facturas del mes se publican el día 5."
+    },
+    "vpn": {
+      "titulo": "Configurar la VPN",
+      "palabras_clave": ["vpn", "remoto", "teletrabajo", "conexion"],
+      "ayuda": "Instala el cliente de VPN desde el portal de empleados, inicia sesión con tus credenciales corporativas y selecciona el servidor 'Madrid'."
+    },
+    "correo": {
+      "titulo": "Configurar el correo en el móvil",
+      "palabras_clave": ["correo", "email", "outlook", "movil"],
+      "ayuda": "Añade una cuenta de tipo Exchange con tu dirección corporativa. El servidor es mail.acme-cloud.example y requiere verificación en dos pasos."
+    },
+    "impresora": {
+      "titulo": "Añadir una impresora de red",
+      "palabras_clave": ["impresora", "imprimir", "escaner"],
+      "ayuda": "En Configuración > Impresoras pulsa 'Añadir' y elige la impresora de tu planta. Si no aparece, comprueba que estás conectado a la red de la oficina."
+    }
+  }
+}
